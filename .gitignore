@@ -1,0 +1,19 @@
+# 載せる物だけを許す
+*
+!.gitignore
+!.nojekyll
+!index.html
+!top.js
+!talk.js
+!hai.js
+!app.webmanifest
+!moji.woff
+!OFL.txt
+!icon-192.png
+!icon-512.png
+!e-bike.webp
+!e-jan.webp
+!e-run.webp
+!e-hitofude.webp
+!e-tewake.webp
+!ver.txt
