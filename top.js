@@ -1,7 +1,7 @@
 // あおりんごシリーズの入口。上の舞台（7人が並ぶ）と、ホーム画面に置く係
 // 7人の絵は麻雀版の talk.js・hai.js の写し（直す時は aoringo-jan の物を直して写す）
 'use strict';
-const VER = 1, $ = (i) => document.getElementById(i), TAU = Math.PI * 2, ua = navigator.userAgent;
+const VER = 2, $ = (i) => document.getElementById(i), TAU = Math.PI * 2, ua = navigator.userAgent;
 // LINEの中の画面ではホーム画面に置けないので、いつものブラウザで開き直す
 if (/ Line\//.test(ua) && !/openExternalBrowser/.test(location.search)) location.replace(location.pathname + '?openExternalBrowser=1');
 
