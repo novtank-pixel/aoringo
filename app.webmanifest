@@ -2,7 +2,7 @@
   "id": "/aoringo/", "start_url": "/aoringo/", "scope": "/aoringo", "lang": "ja",
   "name": "あおりんご 夜の遊園地", "short_name": "あおりんご",
   "description": "あおりんごシリーズ5作の入口",
-  "display": "standalone", "orientation": "any",
+  "display": "fullscreen", "orientation": "any",
   "background_color": "#0b1026", "theme_color": "#0b1026", "categories": ["games"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
