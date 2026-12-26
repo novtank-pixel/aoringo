@@ -6,10 +6,10 @@
 <title>あおりんご 夜の遊園地</title>
 <meta name="theme-color" content="#0b1026"><meta name="robots" content="noindex,nofollow">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="あおりんご">
-<link rel="icon" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="icon-192.png?v=4"><link rel="manifest" href="app.webmanifest?v=4">
-<link rel="preload" href="moji.woff?v=4" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="icon-192.png?v=5"><link rel="apple-touch-icon" href="icon-192.png?v=5"><link rel="manifest" href="app.webmanifest?v=5">
+<link rel="preload" href="moji.woff?v=5" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:"Kaisei Decol";src:url("moji.woff?v=4") format("woff");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Kaisei Decol";src:url("moji.woff?v=5") format("woff");font-weight:400 900;font-display:swap}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:#0b1026;height:100%}
 body{min-height:100%;min-height:100dvh;font-family:"Kaisei Decol",serif;font-weight:800;color:#fff6df;background:linear-gradient(#0b1030,#2b2470 46%,#4a2f8c);background-attachment:fixed;-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
@@ -33,12 +33,32 @@ i{display:block;font-style:normal;font-size:12.5px;line-height:1.35;color:#e5e3f
 .three a.g{display:flex;flex-direction:column}.three a.g img{aspect-ratio:1/.93;height:auto}
 .three a.g div{padding:7px 4px 9px;text-align:center;flex:1}.three b{font-size:16.5px;color:var(--c)}.three i{margin-top:2px;font-size:11.5px}
 #inst{align-self:center;margin-top:5px;font:inherit;font-size:15px;color:#22204f;background:#ffe27a;border:0;border-radius:999px;min-height:44px;padding:0 22px;box-shadow:0 4px 0 #b98a1e}#inst:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a1e}
+/* 家族のランキング（札の下） */
+.rank{--g:9px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);container-type:inline-size}
+@container (min-width:670px){.rk{flex-basis:calc((100% - var(--g)) / 2)!important}}
+.rk{flex:0 0 100%;min-width:0;border-radius:16px;background:#17164a;box-shadow:0 0 0 2px var(--c),0 6px 0 -1px rgba(8,8,34,.55);padding:10px 9px 9px}
+.rk .hd{display:flex;align-items:center;gap:8px;padding:0 5px 6px}
+.rk h3{flex:1;min-width:0;font-size:18px;line-height:1.3;color:var(--c);white-space:nowrap}
+.rk .hd a{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 11px 0 14px;border:2px solid var(--c);border-radius:999px;color:#fff6df;font-size:13px;line-height:1;text-decoration:none;white-space:nowrap}
+.rk .hd a::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.rk .hd a:active{background:rgba(255,255,255,.16)}.rk a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rk ol{list-style:none;padding:0}
+.rk li{display:flex;align-items:center;gap:7px;padding:4px 7px;border-radius:9px;font-size:16px;line-height:1.4}
+.rk li.me{background:rgba(184,242,122,.22)}
+.rk .n{width:1.25em;text-align:right;color:#c9c8f2}.rk .n1{color:#ffe27a}.rk .n2{color:#e3e6f5}.rk .n3{color:#f0a868}
+.rk .d{width:12px;height:12px;border-radius:50%;flex:none}
+.rk .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}
+.rk .v{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.rk .v small{font-size:11.5px;color:#c9c8f2}
+.rk p{margin:4px 7px 0;font-size:12px;line-height:1.5;color:#c9c8f2;font-weight:700}
+.rk .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 5px 6px}
+.rk .tabs button{font:inherit;font-size:12.5px;line-height:1;color:#c9c8f2;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;min-height:30px;padding:0 11px}
+.rk .tabs button.on{color:#22204f;background:var(--c);border-color:var(--c)}
 [hidden]{display:none!important}
 #how{position:fixed;inset:0;background:rgba(6,7,30,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
 #how>div{background:#1d1f63;border:3px solid #ffe27a;border-radius:20px;padding:18px 20px;max-width:350px;line-height:1.75;font-size:15px}#how h3{color:#ffe27a;font-size:18px;margin-bottom:6px}#how ol{padding-left:1.3em}
 #how button{display:block;margin:12px auto 0;font:inherit;color:#1c3a14;background:#b8f27a;border:0;border-radius:999px;min-height:44px;padding:0 26px}
-@media (min-width:640px) and (min-height:560px){.two{grid-template-columns:1fr 1fr}.two a.g{height:clamp(150px,18dvh,250px)}h2{font-size:20px;margin-top:8px}h2 small{font-size:15px}b{font-size:27px}i{font-size:14px}.three b{font-size:23px}.three i{font-size:14px}.two i{font-size:14px}.gate{height:clamp(200px,25dvh,400px)}.three a.g img{aspect-ratio:1.4}main,.two,.three{gap:13px}h1{font-size:88px}}
-@media (orientation:landscape) and (max-height:559px){body{flex-direction:row;justify-content:center;align-items:center;gap:14px;padding-top:6px;padding-bottom:6px}.gate{width:36%;height:min(330px,96dvh)}h1{font-size:min(7.6vw,60px);top:20%}main{width:60%;gap:6px}.two{grid-template-columns:repeat(4,1fr)}.two a.g{height:31dvh}.two b{font-size:12px}.two i{display:block}.two i span{display:none}.three a.g img{aspect-ratio:auto;height:25dvh}.three a.g div{padding:3px 4px 5px}b{font-size:15.5px;white-space:nowrap}.two a.g div{padding:22px 5px 5px}.three b{font-size:15px}h2{margin:0 2px -2px;font-size:13px}h2 small{font-size:11px}#inst{min-height:36px;margin-top:0;font-size:13px}}
+@media (min-width:640px) and (min-height:560px){.two{grid-template-columns:1fr 1fr}.two a.g{height:clamp(150px,18dvh,250px)}h2{font-size:20px;margin-top:8px}h2 small{font-size:15px}b{font-size:27px}i{font-size:14px}.three b{font-size:23px}.three i{font-size:14px}.two i{font-size:14px}.gate{height:clamp(200px,25dvh,400px)}.three a.g img{aspect-ratio:1.4}main,.two,.three{gap:13px}.rank{--g:13px}h1{font-size:88px}.rk h3{font-size:21px}.rk li{font-size:18px}.rk .nm{font-size:17px}.rk .v small{font-size:13px}.rk p{font-size:13.5px}.rk .hd a{font-size:14.5px;min-height:36px}.rk .tabs button{font-size:14px;min-height:34px}}
+@media (orientation:landscape) and (max-height:559px){body{flex-direction:row;justify-content:center;align-items:flex-start;gap:14px;padding-top:6px;padding-bottom:6px}.gate{width:36%;height:min(330px,96dvh);position:sticky;top:max(6px,calc(50dvh - min(165px,48dvh)))}h1{font-size:min(7.6vw,60px);top:20%}main{width:60%;gap:6px}.two{grid-template-columns:repeat(4,1fr)}.two a.g{height:31dvh}.two b{font-size:12px}.two i{display:block}.two i span{display:none}.three a.g img{aspect-ratio:auto;height:25dvh}.three a.g div{padding:3px 4px 5px}b{font-size:15.5px;white-space:nowrap}.two a.g div{padding:22px 5px 5px}.three b{font-size:15px}h2{margin:0 2px -2px;font-size:13px}h2 small{font-size:11px}#inst{min-height:36px;margin-top:0;font-size:13px}}
 @media (orientation:landscape) and (min-width:900px) and (min-height:560px){main{max-width:1000px}.two{grid-template-columns:repeat(4,1fr)}.two b{font-size:22px}.two a.g{height:26dvh}.two i{display:block}.two em{display:block}.gate{height:28dvh}h1{font-size:72px}.three a.g img{aspect-ratio:1.9}}
 @media (max-width:379px){.three b{font-size:15px}.three i{font-size:11px}b{font-size:21px}}
 </style>
@@ -48,20 +68,22 @@ i{display:block;font-style:normal;font-size:12.5px;line-height:1.35;color:#e5e3f
 <main>
   <h2>みんなで<small>それぞれのスマホで集まる</small></h2>
   <div class="two">
-    <a class="g" style="--c:#8fd3ff" href="../aoringo-bike/"><img src="e-bike.webp?v=4" alt="" width="1280" height="560"><div><b>ダウンヒルナイト</b><i><span>アイテムで競う、自転車レース</span><em>7人まで</em></i></div></a>
-    <a class="g" style="--c:#7fe0b4" href="../aoringo-jan/"><img src="e-jan.webp?v=4" alt="" width="1280" height="560"><div><b>まーじゃんナイト</b><i><span>同じ卓をかこむ、オンライン麻雀</span><em>4人まで</em></i></div></a>
-    <a class="g" style="--c:#b8f27a" href="../aoringo-kakoi/"><img src="e-kakoi.webp?v=4" alt="" width="1280" height="560"><div><b>かこいナイト</b><i><span>光る柵で庭をかこむ、頭脳戦</span><em>4人まで</em></i></div></a>
-    <a class="g" style="--c:#ffb45e" href="../aoringo-sugoroku/"><img src="e-sugoroku.webp?v=4" alt="" width="1280" height="560"><div><b>てつたびナイト</b><i><span>駅をめぐる、すごろく経営</span><em>4人まで</em></i></div></a>
+    <a class="g" style="--c:#8fd3ff" href="../aoringo-bike/"><img src="e-bike.webp?v=5" alt="" width="1280" height="560"><div><b>ダウンヒルナイト</b><i><span>アイテムで競う、自転車レース</span><em>7人まで</em></i></div></a>
+    <a class="g" style="--c:#7fe0b4" href="../aoringo-jan/"><img src="e-jan.webp?v=5" alt="" width="1280" height="560"><div><b>まーじゃんナイト</b><i><span>同じ卓をかこむ、オンライン麻雀</span><em>4人まで</em></i></div></a>
+    <a class="g" style="--c:#b8f27a" href="../aoringo-kakoi/"><img src="e-kakoi.webp?v=5" alt="" width="1280" height="560"><div><b>かこいナイト</b><i><span>光る柵で庭をかこむ、頭脳戦</span><em>4人まで</em></i></div></a>
+    <a class="g" style="--c:#ffb45e" href="../aoringo-sugoroku/"><img src="e-sugoroku.webp?v=5" alt="" width="1280" height="560"><div><b>てつたびナイト</b><i><span>駅をめぐる、すごろく経営</span><em>4人まで</em></i></div></a>
   </div>
   <h2>ひとりで<small>記録はランキングで競える</small></h2>
   <div class="three">
-    <a class="g" style="--c:#d6a8ff" href="../aoringo-night-run/"><img src="e-run.webp?v=4" alt="" width="800" height="820"><div><b>ナイトラン</b><i>走って、とんで</i></div></a>
-    <a class="g" style="--c:#ffe27a" href="../aoringo-hitofude/"><img src="e-hitofude.webp?v=4" alt="" width="800" height="820"><div><b>ひとふで</b><i>一筆でなぞる</i></div></a>
-    <a class="g" style="--c:#ff9fbd" href="../aoringo-tewake/"><img src="e-tewake.webp?v=4" alt="" width="800" height="820"><div><b>てわけ</b><i>3色でうめる</i></div></a>
+    <a class="g" style="--c:#d6a8ff" href="../aoringo-night-run/"><img src="e-run.webp?v=5" alt="" width="800" height="820"><div><b>ナイトラン</b><i>走って、とんで</i></div></a>
+    <a class="g" style="--c:#ffe27a" href="../aoringo-hitofude/"><img src="e-hitofude.webp?v=5" alt="" width="800" height="820"><div><b>ひとふで</b><i>一筆でなぞる</i></div></a>
+    <a class="g" style="--c:#ff9fbd" href="../aoringo-tewake/"><img src="e-tewake.webp?v=5" alt="" width="800" height="820"><div><b>てわけ</b><i>3色でうめる</i></div></a>
   </div>
   <button id="inst" hidden>ホーム画面に置く</button>
+  <h2>ランキング<small>家族の記録</small></h2>
+  <div class="rank" id="rank"></div>
 </main>
 <div id="how" hidden role="dialog" aria-modal="true" aria-labelledby="howT"><div><h3 id="howT">ホーム画面に置くには</h3><ol id="howA"><li>右上の「︙」を押す</li><li>「ホーム画面に追加」を押す</li><li>「インストール」を押す</li></ol><ol id="howI"><li>画面の下か上の、共有ボタン（四角から上向きの矢印）を押す</li><li>「ホーム画面に追加」を押す</li><li>「追加」を押す</li></ol><button id="howX">とじる</button></div></div>
-<script src="talk.js?v=4"></script><script src="hai.js?v=4"></script><script src="top.js?v=4"></script>
+<script src="talk.js?v=5"></script><script src="hai.js?v=5"></script><script src="top.js?v=5"></script><script src="rank.js?v=5"></script>
 </body>
 </html>

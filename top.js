@@ -1,7 +1,7 @@
 // あおりんごシリーズの入口。上の舞台（7人が並ぶ）と、ホーム画面に置く係
 // 7人の絵は麻雀版の talk.js・hai.js の写し（直す時は aoringo-jan の物を直して写す）
 'use strict';
-const VER = 4, $ = (i) => document.getElementById(i), TAU = Math.PI * 2, ua = navigator.userAgent;
+const VER = 5, $ = (i) => document.getElementById(i), TAU = Math.PI * 2, ua = navigator.userAgent;
 // LINEの中の画面ではホーム画面に置けないので、いつものブラウザで開き直す
 if (/ Line\//.test(ua) && !/openExternalBrowser/.test(location.search)) location.replace(location.pathname + '?openExternalBrowser=1');
 
@@ -23,7 +23,7 @@ function paint(t) {
 }
 function go(k, m, t) { act[k] = { m, t }; if (calm) return; for (let i = 0; i < 12; i++) bits.push({ x: X(k), y: Y(k) - 70 * Z, vx: (Math.random() - 0.5) * 150, vy: -60 - Math.random() * 110, r: Math.random() * 6, c: BULB[i % 6], l: 1 }); }
 function loop(ms) {
-  requestAnimationFrame(loop); if (document.hidden || ms - last < 30) return; const t = ms / 1000, dt = Math.min(0.1, (ms - last) / 1000); last = ms; if (scrollY > H) return;
+  requestAnimationFrame(loop); if (document.hidden || ms - last < 30) return; const t = ms / 1000, dt = Math.min(0.1, (ms - last) / 1000); last = ms; if (cv.getBoundingClientRect().bottom < 0) return;
   for (const k in act) if (act[k] && t - act[k].t > 1.7) act[k] = null; next -= dt; if (!calm && next < 0) { act[turn % 7] = { m: ['wave', 'jump', 'wave', 'spin', 'heart', 'jump', 'wave'][turn % 7], t }; turn++; next = 1.5; }   // 左から順に、あいさつ
   for (const b of bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 260 * dt; b.r += 6 * dt; b.l -= dt * 0.9; } bits = bits.filter((b) => b.l > 0); if (!calm || tag) paint(t);
 }
